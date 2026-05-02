@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ativos - Gerenciador</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .secao-filtros {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      align-items: end;
+    }
+
+    .filtro-grupo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .filtro-grupo label {
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .filtro-grupo input,
+    .filtro-grupo select {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .btn-filtrar {
+      background-color: #FF8C00;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .btn-filtrar:hover {
+      background-color: #ff7f00;
+    }
+
+    .btn-novo-ativo {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 20px;
+      transition: background-color 0.3s;
+    }
+
+    .btn-novo-ativo:hover {
+      background-color: #218838;
+    }
+
+    .tabela-container {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table thead {
+      background-color: #FF8C00;
+      color: white;
+    }
+
+    table th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid #ddd;
+    }
+
+    table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    table tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+
+    .status-em_uso {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .status-em_estoque {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .status-em_manutencao {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .status-descartado {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-acao {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: opacity 0.3s;
+    }
+
+    .btn-editar {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .btn-editar:hover {
+      opacity: 0.8;
+    }
+
+    .btn-deletar {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .btn-deletar:hover {
+      opacity: 0.8;
+    }
+
+    .btn-qrcode {
+      background-color: #6f42c1;
+      color: white;
+    }
+
+    .btn-qrcode:hover {
+      opacity: 0.8;
+    }
+
+    .mensagem {
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .mensagem-carregando {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .mensagem-erro {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .paginacao {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .paginacao button {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      background-color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .paginacao button.ativo {
+      background-color: #FF8C00;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>🟠 Gerenciador de Ativos</h1>
+    <div class="header-direita">
+      <div class="info-usuario">
+        <div class="avatar" id="avatarUsuario">G</div>
+        <div>
+          <div id="nomeUsuario">Usuário</div>
+          <div style="font-size: 12px; opacity: 0.8;" id="tipoUsuario">Admin</div>
+        </div>
+      </div>
+      <button class="btn-logout" id="botaoLogout">Sair</button>
+    </div>
+  </header>
+
+  <!-- CONTAINER PRINCIPAL -->
+  <div class="container-dashboard">
+    <!-- MENU LATERAL -->
+    <aside class="menu-lateral">
+      <a class="menu-item" id="menuHome" onclick="carregarPagina('home')">
+        📊 Dashboard
+      </a>
+      <a class="menu-item ativo" id="menuAtivos" onclick="carregarPagina('ativos')">
+        💻 Ativos
+      </a>
+      <a class="menu-item" id="menuAgencias" onclick="carregarPagina('agencias')">
+        🏢 Agências
+      </a>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+      <h2 class="titulo-pagina">💻 Ativos</h2>
+      <p class="descricao-pagina">Gerenciar todos os equipamentos da empresa</p>
+
+      <!-- 🔴 BOTÃO NOVO ATIVO -->
+      <button class="btn-novo-ativo" id="btnNovoAtivo" onclick="abrirFormularioNovoAtivo()">
+        ➕ Novo Ativo
+      </button>
+
+      <!-- 🔴 SEÇÃO DE FILTROS -->
+      <div class="secao-filtros">
+        <div class="filtro-grupo">
+          <label for="filtroNome">Pesquisar por Nome:</label>
+          <input type="text" id="filtroNome" placeholder="Ex: Notebook Dell">
+        </div>
+
+        <div class="filtro-grupo">
+          <label for="filtroStatus">Status:</label>
+          <select id="filtroStatus">
+            <option value="">Todos os Status</option>
+            <option value="em_uso">Em Uso</option>
+            <option value="em_estoque">Em Estoque</option>
+            <option value="em_manutencao">Em Manutenção</option>
+            <option value="descartado">Descartado</option>
+          </select>
+        </div>
+
+        <div class="filtro-grupo">
+          <label for="filtroAgencia">Agência:</label>
+          <select id="filtroAgencia">
+            <option value="">Todas as Agências</option>
+          </select>
+        </div>
+
+        <button class="btn-filtrar" onclick="aplicarFiltros()">🔍 Filtrar</button>
+        <button class="btn-filtrar" style="background-color: #6c757d;" onclick="limparFiltros()">🔄 Limpar</button>
+      </div>
+
+      <!-- 🔴 MENSAGENS -->
+      <div id="divMensagem"></div>
+
+      <!-- 🔴 TABELA DE ATIVOS -->
+      <div class="tabela-container">
+        <table id="tabelaAtivos">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Tipo</th>
+              <th>Status</th>
+              <th>Agência</th>
+              <th>Responsável</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela">
+            <tr>
+              <td colspan="7" style="text-align: center; color: #999;">Carregando ativos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+    <!-- 🔴 MODAL PARA NOVO ATIVO -->
+    <div id="modalNovoAtivo" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 500px; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+        <h3 style="color: #FF8C00; margin-top: 0;">Criar Novo Ativo</h3>
+      
+      <form id="formNovoAtivo">
+        <div class="form-group">
+          <label for="inputNome">Nome do Ativo:</label>
+          <input type="text" id="inputNome" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inputTipo">Tipo:</label>
+          <select id="inputTipo" required>
+            <option value="">Selecione um tipo</option>
+            <option value="notebook">Notebook</option>
+            <option value="celular">Celular</option>
+            <option value="impressora">Impressora</option>
+            <option value="monitor">Monitor</option>
+            <option value="teclado">Teclado</option>
+            <option value="mouse">Mouse</option>
+            <option value="webcam">Webcam</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputNumeroSerie">Número de Série:</label>
+          <input type="text" id="inputNumeroSerie" placeholder="Opcional">
+        </div>
+
+        <div class="form-group">
+          <label for="inputDescricao">Descrição:</label>
+          <textarea id="inputDescricao" rows="3" placeholder="Informações adicionais"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="inputStatus">Status:</label>
+          <select id="inputStatus" required>
+            <option value="em_estoque">Em Estoque</option>
+            <option value="em_uso">Em Uso</option>
+            <option value="em_manutencao">Em Manutenção</option>
+            <option value="descartado">Descartado</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputAgencia">Agência:</label>
+          <select id="inputAgencia" required>
+            <option value="">Selecione uma agência</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputValor">Valor de Aquisição (R$):</label>
+          <input type="number" id="inputValor" placeholder="0.00" step="0.01">
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn-novo-ativo" style="flex: 1;">Criar</button>
+          <button type="button" class="btn-novo-ativo" style="flex: 1; background-color: #6c757d;" onclick="fecharFormularioNovoAtivo()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ativos.js"></script>
+</body>
+</html>

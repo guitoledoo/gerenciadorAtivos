@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de Ativos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <script src="js/config.js"></script>
+  <script>
+    // Redirecionar para login se não estiver autenticado
+    if (!obterToken()) {
+      window.location.href = 'pages/login.html';
+    } else {
+      // Se estiver autenticado, ir para home
+      window.location.href = 'pages/home.html';
+    }
+  </script>
+</body>
+</html>

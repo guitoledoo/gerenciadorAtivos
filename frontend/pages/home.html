@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Gerenciador de Ativos</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- 🔴 HEADER -->
+  <header>
+    <h1>🟠 Gerenciador de Ativos</h1>
+    <div class="header-direita">
+      <div class="info-usuario">
+        <div class="avatar" id="avatarUsuario">G</div>
+        <div>
+          <div id="nomeUsuario">Usuário</div>
+          <div style="font-size: 12px; opacity: 0.8;" id="tipoUsuario">Admin</div>
+        </div>
+      </div>
+      <button class="btn-logout" id="botaoLogout">Sair</button>
+    </div>
+  </header>
+
+  <!-- 🔴 CONTAINER PRINCIPAL -->
+  <div class="container-dashboard">
+    <!-- MENU LATERAL -->
+    <aside class="menu-lateral">
+      <a class="menu-item ativo" id="menuHome" onclick="carregarPagina('home')">
+        📊 Dashboard
+      </a>
+      <a class="menu-item" id="menuAtivos" onclick="carregarPagina('ativos')">
+        💻 Ativos
+      </a>
+      <a class="menu-item" id="menuAgencias" onclick="carregarPagina('agencias')">
+        🏢 Agências
+      </a>
+      
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal" id="conteudoPrincipal">
+      <h2 class="titulo-pagina">📊 Dashboard</h2>
+      <p class="descricao-pagina">Visão geral de todos os ativos da empresa</p>
+
+      <!-- 🔴 CARDS INFORMATIVOS -->
+      <div class="grid-cards">
+        <div class="card-info em-uso">
+          <div class="card-numero" id="totalEmUso">0</div>
+          <h3 class="card-titulo">Em Uso</h3>
+          <p class="card-descricao">Equipamentos em operação</p>
+        </div>
+
+        <div class="card-info em-estoque">
+          <div class="card-numero" id="totalEmEstoque">0</div>
+          <h3 class="card-titulo">Em Estoque</h3>
+          <p class="card-descricao">Equipamentos disponíveis</p>
+        </div>
+
+        <div class="card-info em-manutencao">
+          <div class="card-numero" id="totalEmManutencao">0</div>
+          <h3 class="card-titulo">Em Manutenção</h3>
+          <p class="card-descricao">Equipamentos em reparo</p>
+        </div>
+
+        <div class="card-info descartado">
+          <div class="card-numero" id="totalDescartado">0</div>
+          <h3 class="card-titulo">Descartados</h3>
+          <p class="card-descricao">Equipamentos inutilizados</p>
+        </div>
+
+        <div class="card-info">
+          <div class="card-numero" id="totalAtivos">0</div>
+          <h3 class="card-titulo">Total de Ativos</h3>
+          <p class="card-descricao">Todos os equipamentos</p>
+        </div>
+
+        <div class="card-info">
+          <div class="card-numero" id="totalAgencias">0</div>
+          <h3 class="card-titulo">Agências</h3>
+          <p class="card-descricao">Filiais da empresa</p>
+        </div>
+      </div>
+
+      <!-- 🔴 SEÇÃO DE ESTATÍSTICAS -->
+      <div class="secao-dashboard">
+        <h3 class="secao-titulo">📈 Distribuição por Tipo</h3>
+        <div id="estatisticasTipo">
+          <p style="text-align: center; color: #999;">Carregando dados...</p>
+        </div>
+      </div>
+
+      <!-- 🔴 SEÇÃO DE ATIVOS RECENTES -->
+      <div class="secao-dashboard">
+        <h3 class="secao-titulo">⏰ Ativos Adicionados Recentemente</h3>
+        <div id="ativosRecentes">
+          <p style="text-align: center; color: #999;">Carregando dados...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
